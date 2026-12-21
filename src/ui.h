@@ -1,4 +1,4 @@
-// The in-game UI lives in a mod (mods/arkml_ui, service "arkml.ui"). The loader only forwards the
+// The in-game UI lives in a mod (service "arkml.ui"). The loader only forwards the
 // UI entries of ArkModAPI (and drops a mod's UI registrations when it unloads); every call is a
 // no-op while no UI mod is loaded.
 #pragma once

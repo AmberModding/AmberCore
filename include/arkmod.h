@@ -3,7 +3,7 @@
  *
  * A mod is a folder in
  *   /sdcard/Android/data/com.studiowildcard.wardrumstudios.ark/files/ArkMods/<folder>/
- * with a mod.json (see mods/MANIFEST.md). Native code is listed there under "native":
+ * with a mod.json (see docs/mod-json.md). Native code is listed there under "native":
  *   "native": ["lib/arm64/libmy_mod.so"]
  * Each listed arm64 Android shared library is loaded in order and may export:
  *   const char* ArkMod_Name(void);                 // optional (the manifest's "name" is shown)

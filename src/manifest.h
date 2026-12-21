@@ -1,4 +1,4 @@
-// mod.json: what a mod folder contains and what it needs. See mods/MANIFEST.md for the format.
+// mod.json: what a mod folder contains and what it needs. See docs/mod-json.md for the format.
 #pragma once
 #include <string>
 #include <vector>

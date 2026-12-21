@@ -881,7 +881,7 @@ void Scan() {
             if (S_ISDIR(st.st_mode)) {
                 if (access((full + "/mod.json").c_str(), F_OK) == 0) folders.push_back(n);
             } else if ((EndsWith(n, ".so") || EndsWith(n, ".lua")) && sWarnedLoose.insert(n).second) {
-                LOG("%s ignored: mods are folders with a mod.json now (see mods/MANIFEST.md)", n.c_str());
+                LOG("%s ignored: mods are folders with a mod.json now (see docs/mod-json.md)", n.c_str());
             }
         }
         closedir(d);

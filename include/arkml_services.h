@@ -8,10 +8,10 @@
  * loaded first and reloaded around it. These services are defined here:
  *
  *   "loader"    provided by the loader itself: the mod list and per-mod settings, for UI mods
- *   "arkml.ui"  provided by the bundled UI mod (mods/arkml_ui): the in-game MODS panel, mod
+ *   "arkml.ui"  provided by the bundled UI mod: the in-game MODS panel, mod
  *               windows and HUD drawing. The loader forwards the old ui_* / on_draw / on_touch
  *               entries of ArkModAPI to it, so native mods written for API v2/v3 keep working.
- *   "arkml.i18n" provided by the bundled i18n mod (mods/arkml_i18n): language and translations.
+ *   "arkml.i18n" provided by the bundled i18n mod: language and translations.
  */
 #ifndef ARKML_SERVICES_H
 #define ARKML_SERVICES_H
@@ -159,7 +159,7 @@ typedef struct ArkUiService {
 /* ------------------------------------------------------------------ "arkml.i18n" */
 #define ARKML_I18N_SERVICE_VERSION 1
 
-/* Translations, provided by the bundled i18n mod (mods/arkml_i18n). Without it everything stays
+/* Translations, provided by the bundled i18n mod. Without it everything stays
    English. Mods write their texts in English and ship translations in their folder:
    lang/<language>.txt with lines "English text = translation". The game's own localization
    (ShooterGame.locres of the current language) is used for texts no mod translates. Game thread. */
