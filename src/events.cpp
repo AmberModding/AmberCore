@@ -66,7 +66,9 @@ bool Init() {
     using AddFn = void (*)(ue4::FUObjectArray*, CreateListener*);
     auto add = reinterpret_cast<AddFn>(engine::Sym("_ZN13FUObjectArray24AddUObjectCreateListenerEPNS_22FUObjectCreateListenerE"));
     if (!add) { LOGE("events: AddUObjectCreateListener not found"); return false; }
-    add(engine::Objects(), &gListener);
+    // The game thread walks the list of listeners for every object it makes, without a lock.
+    static AddFn addListener = add;
+    dispatch::Post([](void*) { addListener(engine::Objects(), &gListener); }, nullptr, reinterpret_cast<const void*>(&Init));
     dispatch::AddTick(Deliver, nullptr, reinterpret_cast<const void*>(&Init));
     return true;
 }
