@@ -245,11 +245,19 @@ UObject* LocalPlayerController() {
     static int playerOff = PropertyOffset(pcClass, "Player");
     if (!pcClass || playerOff < 0) return nullptr;
     FFixedUObjectArray& arr = gObjects->ObjObjects;
+    // Mods ask every frame and there are over 100,000 objects: look at the last answer first.
+    static UObject* last = nullptr;
+    static int lastIndex = 0;
+    if (last && lastIndex < arr.NumElements && engine::LiveObject(arr.Objects[lastIndex]) == last &&
+        IsA(last, pcClass) && At<void*>(last, playerOff)) return last;
     for (int i = 0; i < arr.NumElements; ++i) {
         UObject* o = engine::LiveObject(arr.Objects[i]);
-        if (o && !IsCDO(o) && IsA(o, pcClass) && At<void*>(o, playerOff)) return o;
+        if (!o || IsCDO(o) || !IsA(o, pcClass) || !At<void*>(o, playerOff)) continue;
+        last = o;
+        lastIndex = i;
+        return o;
     }
-    return nullptr;
+    return last = nullptr;
 }
 
 bool ExecCommand(const char* cmd) {
