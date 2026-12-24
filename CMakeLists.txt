@@ -55,3 +55,9 @@ target_include_directories(arkmodloader PRIVATE include src)
 target_compile_options(arkmodloader PRIVATE -fvisibility=hidden -O2 -Wall)
 target_link_libraries(arkmodloader PRIVATE angelscript_static log dl)
 target_link_options(arkmodloader PRIVATE -static-libstdc++ -Wl,--gc-sections $<$<BOOL:${ARKML_STRIP}>:-s>)
+
+# Loads the loader into the game on rooted phones, see module.
+add_library(arkml_zygisk SHARED module/zygisk/module.cpp)
+target_compile_options(arkml_zygisk PRIVATE -fvisibility=hidden -fno-exceptions -fno-rtti -fno-threadsafe-statics -O2 -Wall)
+target_link_libraries(arkml_zygisk PRIVATE log)
+target_link_options(arkml_zygisk PRIVATE -static-libstdc++ -Wl,--gc-sections $<$<BOOL:${ARKML_STRIP}>:-s>)

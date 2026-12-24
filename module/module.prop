@@ -1,0 +1,6 @@
+id=arkmodloader
+name=ArkModLoader
+version=v@VERSION@
+versionCode=@VERSIONCODE@
+author=AmberModding
+description=Mod loader for ARK Mobile 2.0.29 (needs Zygisk). Mods: Android/data/com.studiowildcard.wardrumstudios.ark/files/ArkMods

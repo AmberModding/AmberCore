@@ -8,6 +8,10 @@ Mod loader for ARK: Survival Evolved Mobile 2.0.29 (Android arm64, Unreal Engine
 - Resolves dependencies and load order, reloads changed mods live
 - Hooks UFunctions and exported engine functions
 
+## Installing
+
+Use [AmberManager](https://github.com/AmberModding/AmberManager), or install `AmberCore-<version>-magisk.zip` from the [releases](https://github.com/AmberModding/AmberCore/releases) as a Magisk, KernelSU or APatch module with Zygisk.
+
 ## Building
 
 Requires CMake 3.18+, Ninja and Android NDK r27.
@@ -19,7 +23,7 @@ cmake -B build -G Ninja \
 cmake --build build
 ```
 
-The output is `build/libarkmodloader.so`. Configuring without the toolchain file builds the unit tests instead.
+The output is `build/libarkmodloader.so`. `python tools/package.py AmberMods.zip` packs it with the [built-in mods](https://github.com/AmberModding/AmberMods/releases) into a module. Configuring without the toolchain file builds the unit tests instead.
 
 ## Writing mods
 
