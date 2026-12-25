@@ -189,7 +189,7 @@ bool Load(const std::string& dir, Manifest* out, std::string* err) {
 
     static const std::set<std::string> kKnown = {
         "id", "name", "version", "description", "authors", "loader", "dependencies",
-        "optional_dependencies", "load_after", "load_before", "native", "scripts", "paks", "icon", "$schema"};
+        "optional_dependencies", "load_after", "load_before", "native", "scripts", "paks", "icon", "network", "$schema"};
     Manifest m;
     for (auto& kv : root.obj)
         if (!kKnown.count(kv.first)) m.warnings.push_back("unknown key \"" + kv.first + "\" ignored");
@@ -212,6 +212,14 @@ bool Load(const std::string& dir, Manifest* out, std::string* err) {
     if (!ParseVersion(m.version, &m.ver)) { *err = "mod.json: \"version\" must look like 1.0.0"; return false; }
     if (m.name.empty()) m.name = m.id;
     if (!m.loader.empty() && !ParseRange(m.loader, err)) { *err = "mod.json: \"loader\": " + *err; return false; }
+
+    std::string network;
+    if (!str("network", &network, false)) return false;
+    if (!network.empty() && network != "required" && network != "optional") {
+        *err = "mod.json: \"network\" must be \"required\" or \"optional\"";
+        return false;
+    }
+    m.networkRequired = network == "required";
 
     std::string e;
     if (!StringList(root["authors"], "authors", &m.authors, &e) ||

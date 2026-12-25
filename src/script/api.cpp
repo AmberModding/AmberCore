@@ -1,7 +1,7 @@
 // Loader services for scripts (namespace ark), kept small on purpose: everything about the game
 // itself is reached through the game's own types (ue.cpp).
 //
-//   ark::Log / print, ark::ModId / ModDir / Lang / Time
+//   ark::Log / print, ark::ModId / ModDir / Lang / Time / NetworkMods
 //   ark::Config(key, default) / SaveConfig / ConfigRange    -> <mod>/config.ini
 //   ark::Delay / Every / Cancel                              -> timers (game frames)
 //   ark::Hook(path, pre, post)                               -> ProcessEvent hooks
@@ -43,6 +43,11 @@ void Print(const std::string& msg) {
 }
 std::string ModId() { Script* s = Current(); return s ? s->host.modId : ""; }
 std::string ModDir() { Script* s = Current(); return s ? s->host.modDir : ""; }
+CScriptArray* NetworkMods() {
+    CScriptArray* out = CScriptArray::Create(E->GetTypeInfoByDecl("array<string>"));
+    for (std::string& s : mods::NetworkMods()) out->InsertLast(&s);
+    return out;
+}
 // Languages live in the "arkml.i18n" mod; without it scripts get English.
 const ArkI18nService* I18n() {
     auto* s = static_cast<const ArkI18nService*>(mods::Service("arkml.i18n"));
@@ -355,6 +360,7 @@ void RegisterApi(asIScriptEngine* e) {
     R(e->RegisterGlobalFunction("void Log(const string &in)", asFUNCTION(Print), asCALL_CDECL), "Log");
     R(e->RegisterGlobalFunction("string ModId()", asFUNCTION(ModId), asCALL_CDECL), "ModId");
     R(e->RegisterGlobalFunction("string ModDir()", asFUNCTION(ModDir), asCALL_CDECL), "ModDir");
+    R(e->RegisterGlobalFunction("array<string>@ NetworkMods()", asFUNCTION(NetworkMods), asCALL_CDECL), "NetworkMods");
     R(e->RegisterGlobalFunction("string Lang()", asFUNCTION(Lang), asCALL_CDECL), "Lang");
     R(e->RegisterGlobalFunction("string Tr(const string &in)", asFUNCTION(Tr), asCALL_CDECL), "Tr");
     R(e->RegisterGlobalFunction("double Time()", asFUNCTION(TimeNow), asCALL_CDECL), "Time");

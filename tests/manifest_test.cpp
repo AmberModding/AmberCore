@@ -40,6 +40,10 @@ int main() {
         "dependencies":{"arkml.ui":">=1.0"},"optional_dependencies":{"rates":"*"},"load_after":["x"],
         "paks":["paks/a.pak",{"file":"paks/b.pak","order":200,"mount":"../../../ShooterGame/Content/"}],"zzz":1})", &m, &err));
     CHECK(m.name == "spawner" && m.deps.size() == 2 && m.deps[1].optional && m.paks[1].order == 200 && m.warnings.size() == 1);
+    CHECK(!m.networkRequired);
+    CHECK(Man(R"({"id":"a","version":"1.0","paks":["a.pak"],"network":"required"})", &m, &err) && m.networkRequired && m.warnings.empty());
+    CHECK(Man(R"({"id":"a","version":"1.0","network":"optional"})", &m, &err) && !m.networkRequired);
+    CHECK(!Man(R"({"id":"a","version":"1.0","network":"yes"})", &m, &err)); printf("err: %s\n", err.c_str());
     CHECK(!Man(R"({"id":"Bad Id","version":"1.0.0"})", &m, &err)); printf("err: %s\n", err.c_str());
     CHECK(!Man(R"({"id":"a","version":"one"})", &m, &err)); printf("err: %s\n", err.c_str());
     CHECK(!Man(R"({"id":"a","version":"1.0","native":["../x.so"]})", &m, &err)); printf("err: %s\n", err.c_str());

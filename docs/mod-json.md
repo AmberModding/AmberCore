@@ -25,6 +25,7 @@ A mod is a folder in `ArkMods/` with a `mod.json`:
 | `load_after`, `load_before` | Load order only |
 | `native` | arm64 libraries, loaded in order |
 | `scripts` | AngelScript entry point (`.as`) |
+| `network` | `required`: the host and every guest need this mod in the same version. `optional` by default |
 | `paks` | Paths or `{ "file", "order", "mount" }`. Higher `order` wins |
 
 Paths are relative to the mod folder.

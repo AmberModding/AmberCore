@@ -40,6 +40,7 @@ struct Manifest {
     std::string script;                 // AngelScript entry point (".as")
     std::string icon;                   // picture for the MODS panel (PNG, relative path)
     std::vector<Pak> paks;
+    bool networkRequired = false;       // "network": "required": host and guests need the same version
     std::vector<std::string> warnings;  // unknown keys etc.: logged, not fatal
 };
 

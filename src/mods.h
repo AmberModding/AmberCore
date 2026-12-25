@@ -3,6 +3,7 @@
 // (ArkMods/<folder>/config.ini), the ArkModAPI table and the service registry.
 #pragma once
 #include <string>
+#include <vector>
 
 namespace mods {
 
@@ -15,6 +16,9 @@ void Scan();
 
 // Game thread.
 void SetEnabled(const std::string& id, bool enabled);
+
+// "<id> <version>" of the loaded mods with "network": "required", sorted. Game thread.
+std::vector<std::string> NetworkMods();
 
 // A service provided by a loaded mod (or the loader's own "loader"), or nullptr.
 const void* Service(const char* name);

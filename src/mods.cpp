@@ -1122,6 +1122,15 @@ const ArkLoaderService kLoaderService = {
 
 }  // namespace
 
+std::vector<std::string> NetworkMods() {
+    std::lock_guard<std::recursive_mutex> l(gMu);
+    std::vector<std::string> out;
+    for (auto& m : gMods)
+        if (m->loaded && m->man.networkRequired) out.push_back(m->id + " " + m->man.version);
+    std::sort(out.begin(), out.end());
+    return out;
+}
+
 const void* Service(const char* name) {
     if (!name) return nullptr;
     if (!strcmp(name, "loader")) return &kLoaderService;
